@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portafolio Inmobiliario</title>
+
+  <!-- PWA & Color de barra del móvil -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0d232a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+
+  <!-- Hoja de estilos -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Encabezado / Navbar -->
+  <header class="navbar">
+    <div class="brand">
+      <span class="logo-badge">K</span>
+      <span class="brand-name">DESARROLLOS</span>
+    </div>
+    <a href="https://wa.me/5210000000000?text=Hola,%20busco%20asesoría%20inmobiliaria" target="_blank" class="btn-contact">Contáctame</a>
+  </header>
+
+  <!-- Sección Principal / Hero -->
+  <section class="hero">
+    <span class="tag">PORTAFOLIO INMOBILIARIO</span>
+    <h1>Proyectos & Desarrollos</h1>
+    <p>Una selección de departamentos, terrenos y patrimonio vacacional diseñados para distintas metas de inversión.</p>
+    <a href="#portafolio" class="btn-primary">Explorar portafolio &rarr;</a>
+  </section>
+
+  <!-- Catálogo de Propiedades -->
+  <main id="portafolio" class="container">
+    <h2>Portafolio Actual</h2>
+    <p class="subtitle">Opciones para distintos objetivos patrimoniales.</p>
+
+    <div class="cards-grid">
+      <!-- Tarjeta 1: Bajareque -->
+      <article class="card">
+        <span class="card-badge">ENTREGA INMEDIATA</span>
+        <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=600&q=80');"></div>
+        <div class="card-body">
+          <h3>Bajareque</h3>
+          <p class="location">Telchac Puerto, Yucatán</p>
+          <p class="description">Residencias frente al mar para disfrutar o generar rentas vacacionales.</p>
+          <ul class="features">
+            <li><strong>Precio:</strong> Desde $6.6 MDP</li>
+            <li><strong>Modalidad:</strong> Departamentos, Villas y Penthouses</li>
+          </ul>
+          <a href="https://wa.me/5210000000000?text=Hola,%20me%20interesa%20conocer%20disponibilidad%20de%20Bajareque" target="_blank" class="btn-card">Ver detalles &rarr;</a>
+        </div>
+      </article>
+
+      <!-- Tarjeta 2: Fractiva -->
+      <article class="card">
+        <span class="card-badge">PATRIMONIO VACACIONAL</span>
+        <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=600&q=80');"></div>
+        <div class="card-body">
+          <h3>Fractiva</h3>
+          <p class="location">Telchac Puerto, Yucatán</p>
+          <p class="description">Propiedad fraccional frente al mar con semanas de uso garantizadas.</p>
+          <ul class="features">
+            <li><strong>Precio:</strong> Desde $770,000 MXN</li>
+            <li><strong>Facilidades:</strong> 36 MSI disponibles</li>
+          </ul>
+          <a href="https://wa.me/5210000000000?text=Hola,%20quiero%20información%20sobre%20Fractiva" target="_blank" class="btn-card">Ver detalles &rarr;</a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <!-- Vincular el Script JavaScript -->
+  <script src="js/app.js"></script>
+</body>
+</html>

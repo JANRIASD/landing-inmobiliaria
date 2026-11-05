@@ -1,0 +1,21 @@
+{
+  "short_name": "Inmobiliaria",
+  "name": "Portafolio Inmobiliario",
+  "icons": [
+    {
+      "src": "https://via.placeholder.com/192x192/0d232a/e2c08d?text=APP",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "https://via.placeholder.com/512x512/0d232a/e2c08d?text=APP",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ],
+  "start_url": "./index.html",
+  "background_color": "#0d232a",
+  "theme_color": "#0d232a",
+  "display": "standalone",
+  "orientation": "portrait"
+}
