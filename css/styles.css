@@ -1,8 +1,10 @@
 :root {
   --bg-main: #f7f4ee;
   --bg-dark: #0f2336;
+  --bg-card-dark: #163049;
   --text-dark: #1a1a1a;
   --text-light: #ffffff;
+  --text-muted-light: #b0c2d1;
   --accent-gold: #e2c08d;
   --font-main: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
@@ -13,6 +15,10 @@
   padding: 0;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   font-family: var(--font-main);
   background-color: var(--bg-main);
@@ -20,6 +26,7 @@ body {
   line-height: 1.6;
 }
 
+/* Navbar */
 .navbar {
   display: flex;
   justify-content: space-between;
@@ -30,6 +37,7 @@ body {
   position: sticky;
   top: 0;
   z-index: 100;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
 }
 
 .brand {
@@ -62,6 +70,7 @@ body {
   font-size: 0.85rem;
 }
 
+/* Hero */
 .hero {
   background-color: var(--bg-dark);
   color: var(--text-light);
@@ -84,9 +93,10 @@ body {
 }
 
 .hero p {
-  color: #a3b8be;
+  color: var(--text-muted-light);
   margin-bottom: 1.8rem;
   font-size: 0.95rem;
+  max-width: 600px;
 }
 
 .btn-primary {
@@ -100,23 +110,58 @@ body {
   font-size: 0.9rem;
 }
 
+/* Secciones Generales */
 .container {
-  padding: 2.5rem 1.5rem;
+  padding: 3rem 1.5rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.section-dark {
+  background-color: var(--bg-dark);
+  color: var(--text-light);
+}
+
+.section-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #8c734b;
+  margin-bottom: 0.5rem;
+}
+
+.section-label-gold {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: var(--accent-gold);
+  margin-bottom: 0.5rem;
 }
 
 .container h2 {
-  font-size: 1.6rem;
+  font-size: 1.75rem;
+  line-height: 1.25;
+  margin-bottom: 0.6rem;
 }
 
 .subtitle {
-  color: #666;
-  font-size: 0.9rem;
+  color: #555;
+  font-size: 0.92rem;
   margin-bottom: 2rem;
 }
 
+.subtitle-light {
+  color: var(--text-muted-light);
+  font-size: 0.92rem;
+  margin-bottom: 2rem;
+}
+
+/* Grid de Tarjetas */
 .cards-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
   gap: 1.5rem;
 }
 
@@ -126,13 +171,25 @@ body {
   overflow: hidden;
   box-shadow: 0 4px 15px rgba(0,0,0,0.06);
   position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-dark {
+  background: var(--bg-card-dark);
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.08);
+  position: relative;
+  display: flex;
+  flex-direction: column;
 }
 
 .card-badge {
   position: absolute;
   top: 1rem;
   left: 1rem;
-  background: rgba(13, 35, 42, 0.85);
+  background: rgba(15, 35, 54, 0.9);
   color: #ffffff;
   font-size: 0.65rem;
   letter-spacing: 0.5px;
@@ -141,14 +198,43 @@ body {
   font-weight: 600;
 }
 
+.card-badge-gold {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  background: var(--accent-gold);
+  color: var(--bg-dark);
+  font-size: 0.65rem;
+  letter-spacing: 0.5px;
+  padding: 0.3rem 0.7rem;
+  border-radius: 6px;
+  font-weight: 700;
+}
+
+.card-badge-sold {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  background: rgba(0, 0, 0, 0.75);
+  color: #ccc;
+  font-size: 0.65rem;
+  letter-spacing: 0.5px;
+  padding: 0.3rem 0.7rem;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
 .card-image {
-  height: 200px;
+  height: 190px;
   background-size: cover;
   background-position: center;
 }
 
 .card-body {
   padding: 1.25rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
 }
 
 .card-body h3 {
@@ -156,16 +242,28 @@ body {
   margin-bottom: 0.2rem;
 }
 
-.card-body .location {
+.location {
   font-size: 0.8rem;
-  color: #888;
+  color: #777;
   margin-bottom: 0.8rem;
 }
 
-.card-body .description {
+.location-light {
+  font-size: 0.8rem;
+  color: var(--accent-gold);
+  margin-bottom: 0.8rem;
+}
+
+.description {
   font-size: 0.88rem;
   color: #444;
   margin-bottom: 1rem;
+}
+
+.description-light {
+  font-size: 0.88rem;
+  color: var(--text-muted-light);
+  margin-bottom: 1.2rem;
 }
 
 .features {
@@ -174,6 +272,7 @@ body {
   font-size: 0.85rem;
   border-top: 1px solid #eee;
   padding-top: 0.8rem;
+  margin-top: auto;
 }
 
 .btn-card {
@@ -186,4 +285,201 @@ body {
   text-decoration: none;
   font-size: 0.88rem;
   font-weight: 500;
+}
+
+.btn-outline {
+  display: inline-block;
+  text-align: center;
+  border: 1px solid rgba(255,255,255,0.35);
+  color: #ffffff;
+  padding: 0.65rem 1.2rem;
+  border-radius: 20px;
+  text-decoration: none;
+  font-size: 0.85rem;
+  margin-top: auto;
+}
+
+/* Sección Bonos */
+.bonos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.bono-box {
+  background: #ffffff;
+  border: 1px solid #e5dec9;
+  border-radius: 14px;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.bono-type {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #777;
+}
+
+.bono-amount {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--bg-dark);
+  margin: 0.3rem 0;
+}
+
+.bono-note {
+  font-size: 0.82rem;
+  color: #666;
+}
+
+.center-action {
+  text-align: center;
+}
+
+.btn-dark-wide {
+  display: inline-block;
+  width: 100%;
+  max-width: 360px;
+  background: var(--bg-dark);
+  color: #ffffff;
+  padding: 0.9rem 1.5rem;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.disclaimer {
+  font-size: 0.75rem;
+  color: #777;
+  margin-top: 0.8rem;
+}
+
+/* Opciones de Pago */
+.payment-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .payment-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.payment-item {
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 12px;
+  padding: 1.2rem;
+  background: rgba(255,255,255,0.03);
+}
+
+.step-num {
+  font-size: 0.75rem;
+  color: var(--accent-gold);
+  font-weight: bold;
+  display: block;
+  margin-bottom: 0.4rem;
+}
+
+.payment-item h3 {
+  font-size: 1.15rem;
+  margin-bottom: 0.3rem;
+}
+
+.payment-item p {
+  font-size: 0.82rem;
+  color: var(--text-muted-light);
+}
+
+/* Sección Asesor */
+.advisor-card {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .advisor-card {
+    flex-direction: row;
+    padding: 2rem;
+  }
+}
+
+.advisor-photo {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--accent-gold);
+  flex-shrink: 0;
+}
+
+.advisor-info p {
+  font-size: 0.92rem;
+  color: #444;
+  margin-bottom: 1.2rem;
+}
+
+.advisor-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.btn-outline-dark {
+  display: inline-block;
+  border: 1px solid var(--bg-dark);
+  color: var(--bg-dark);
+  padding: 0.75rem 1.4rem;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.88rem;
+}
+
+/* Footer */
+.footer {
+  background: var(--bg-dark);
+  color: var(--text-light);
+  text-align: center;
+  padding: 2.5rem 1.5rem;
+  font-size: 0.85rem;
+}
+
+.footer-note {
+  color: var(--text-muted-light);
+  font-size: 0.75rem;
+  max-width: 600px;
+  margin: 0.8rem auto 0;
+}
+
+/* Botón Flotante WhatsApp */
+.whatsapp-float {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 56px;
+  height: 56px;
+  background-color: #25d366;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  z-index: 200;
+  transition: transform 0.2s;
+}
+
+.whatsapp-float:hover {
+  transform: scale(1.08);
 }
